@@ -841,6 +841,98 @@ h1 {
   font-size: 0.86rem;
 }
 
+/* Tour timing icon (clock + run count), stacked under the Discovery icon
+   on each public tour's card in tours-info.html, and its popover listing
+   all 15 facility-tour start times. */
+.home-card.big {
+  position: relative;
+  z-index: 0;
+}
+
+.home-card.big.timing-open {
+  z-index: 30;
+}
+
+.home-card-icon-stack {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+  flex: 0 0 auto;
+}
+
+.home-card-timing {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  background: rgba(255, 255, 255, 0.6);
+  border: none;
+  border-radius: 999px;
+  padding: 2px 7px;
+  font-size: 0.62rem;
+  font-weight: 700;
+  color: #16181d;
+  cursor: pointer;
+  line-height: 1.5;
+}
+
+.home-card-timing:hover,
+.home-card-timing[aria-expanded="true"] {
+  background: rgba(255, 255, 255, 0.95);
+}
+
+.home-card-timing svg {
+  width: 11px;
+  height: 11px;
+  flex: 0 0 auto;
+}
+
+.tour-timing-panel {
+  position: absolute;
+  left: 14px;
+  right: 14px;
+  top: 100%;
+  margin-top: 8px;
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.4);
+  padding: 12px 14px 14px;
+  z-index: 20;
+  color: #16181d;
+}
+
+.tour-timing-heading {
+  margin: 0;
+  font-size: 0.82rem;
+  font-weight: 700;
+}
+
+.tour-timing-sub {
+  margin: 4px 0 7px;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: #5a6472;
+}
+
+.tour-timing-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 5px 8px;
+}
+
+.tour-timing-list li {
+  font-size: 0.76rem;
+  text-align: center;
+  background: #f1f2f6;
+  border-radius: 6px;
+  padding: 4px 2px;
+}
+
 /* Small label cueing that the 3 "Register for ___ Discovery" tiles below
    belong to Discovery Information above — by request, replacing an earlier
    version that wrapped all 4 tiles in one shared box (the user didn't want
@@ -873,6 +965,12 @@ h1 {
      tiles is essential (not decorative like the homepage's subtitles),
      so keep it visible even at phone widths. */
   #courseIconNav .home-card p {
+    display: block;
+  }
+  /* Same reasoning — the tour-timing popover's own heading/subheading
+     text is essential, not the decorative card subtitle this block of
+     rules is narrowing the phone layout by hiding. */
+  .tour-timing-panel p {
     display: block;
   }
 }
