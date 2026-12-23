@@ -32,6 +32,12 @@
   // own tour-detail.html page (content/edit logic lives there, see that
   // file), by request ("I would like to see EEE Discovery on a new page if
   // I press EEE... same as aero discovery").
+  // Card titles read "... Discovery Facility Tour" — the stored tour name
+  // itself is left unchanged on the backend.
+  function facilityTourName(name) {
+    return /Facility Tour/i.test(name) ? name : name.replace(/Discovery\s*$/, 'Discovery Facility Tour');
+  }
+
   function render(statusData) {
     tourIconNav.innerHTML = '';
     statusData.tours.forEach(function (tour, i) {
@@ -45,7 +51,7 @@
             CLOCK_ICON + '<span>15 runs</span>' +
           '</button>' +
         '</span>' +
-        '<span class="home-card-text"><h2>' + tour.name + '</h2><p>' + (tour.shortDescription || '') + '</p></span>' +
+        '<span class="home-card-text"><h2>' + facilityTourName(tour.name) + '</h2><p>' + (tour.shortDescription || '') + '</p></span>' +
         '<div class="tour-timing-panel" hidden>' +
           '<p class="tour-timing-heading">15 Runs · Facility Tour</p>' +
           '<p class="tour-timing-sub">Start Time</p>' +
