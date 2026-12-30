@@ -974,3 +974,14 @@ h1 {
     display: block;
   }
 }
+
+.intake-box { background: #dcf3ee; color: #16181d; border-radius: var(--radius); padding: 16px 18px 18px; }
+.intake-box h2 { margin: 0 0 4px; font-size: 1.05rem; color: #16181d; }
+.intake-sub { margin: 0 0 10px; font-size: 0.8rem; color: #45505e; }
+.intake-table-wrap { overflow-x: auto; }
+.intake-table { width: 100%; border-collapse: collapse; background: #fff; border-radius: 10px; overflow: hidden; font-size: 0.86rem; }
+.intake-table th, .intake-table td { padding: 8px 10px; text-align: center; border-bottom: 1px solid #d5ddd9; }
+.intake-table thead th { background: #c4e8df; font-size: 0.76rem; }
+.intake-table tbody th { text-align: left; font-weight: 600; }
+.intake-table tbody tr:last-child th, .intake-table tbody tr:last-child td { border-bottom: none; }
+.intake-link { display: inline-block; margin-top: 12px; font-weight: 700; font-size: 0.88rem; color: #1b6b52; }
