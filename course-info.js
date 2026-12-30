@@ -58,7 +58,7 @@
     '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 9l10-5 10 5-10 5-10-5z"></path><path d="M6 11v5c0 1.5 3 3 6 3s6-1.5 6-3v-5"></path><path d="M22 9v6"></path></svg>';
   var TINTS = ['tint-1', 'tint-2', 'tint-3'];
   var COURSES = [
-    { name: 'Common Engineering Programme', code: 'CEP', courseCode: 'S40', url: 'https://www.sp.edu.sg/courses/schools/mae/common-engineering-programme' },
+    { name: 'Common Engineering Programme', code: 'DCEP', courseCode: 'S40', url: 'https://www.sp.edu.sg/courses/schools/mae/common-engineering-programme' },
     { name: 'Diploma in Aeronautical Engineering', code: 'DARE', courseCode: 'S88', url: 'https://www.sp.edu.sg/courses/schools/mae/aeronautical-engineering' },
     { name: 'Diploma in Aerospace Electronics', code: 'DASE', courseCode: 'S90', url: 'https://www.sp.edu.sg/courses/schools/eee/aerospace-electronics' },
     { name: 'Diploma in Computer Engineering', code: 'DCPE', courseCode: 'S53', url: 'https://www.sp.edu.sg/courses/schools/eee/computer-engineering' },

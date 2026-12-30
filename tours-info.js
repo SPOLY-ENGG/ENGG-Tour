@@ -51,7 +51,7 @@
             CLOCK_ICON + '<span>15 runs</span>' +
           '</button>' +
         '</span>' +
-        '<span class="home-card-text"><h2>' + facilityTourName(tour.name) + '</h2><p>' + (tour.shortDescription || '') + '</p></span>' +
+        '<span class="home-card-text"><h2>' + facilityTourName(tour.name).replace(/\bCEP\b/g, 'DCEP') + '</h2><p>' + String(tour.shortDescription || '').replace(/\bCEP\b/g, 'DCEP') + '</p></span>' +
         '<div class="tour-timing-panel" hidden>' +
           '<p class="tour-timing-heading">15 Runs · Facility Tour</p>' +
           '<p class="tour-timing-sub">Start Time</p>' +

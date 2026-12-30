@@ -133,12 +133,16 @@
   // backend data still lists them (e.g. DARE is an Aero course, not part of MAE).
   var HIDDEN_ACTIVITIES = { mae: /\(DARE\)/ };
 
+  // CEP is shown as DCEP everywhere, including text saved on the backend.
+  function dcep(t) { return String(t == null ? '' : t).replace(/\bCEP\b/g, 'DCEP'); }
+
   function tourActivities(tour) {
     var list = (tour.activities && tour.activities.length)
       ? tour.activities
       : ((DEFAULT_HIGHLIGHTS[tour.id] && DEFAULT_HIGHLIGHTS[tour.id].activities) || []);
     var hide = HIDDEN_ACTIVITIES[tour.id];
-    return hide ? list.filter(function (a) { return !hide.test(a.title || ''); }) : list;
+    if (hide) list = list.filter(function (a) { return !hide.test(a.title || ''); });
+    return list.map(function (a) { return Object.assign({}, a, { title: dcep(a.title), desc: dcep(a.desc) }); });
   }
 
   function mapUrl(query) {
@@ -186,10 +190,10 @@
     // var registerUrl = 'register.html?tour=' + encodeURIComponent(tour.id);
     tourRoot.className = 'tour-card';
     tourRoot.innerHTML =
-      '<div class="top"><h2>' + tour.name + '</h2>' +
+      '<div class="top"><h2>' + dcep(tour.name) + '</h2>' +
       '<button type="button" class="btn ghost" id="editTourBtn">✎ Edit</button></div>' +
       (tour.heroImageUrl ? '<img class="tour-detail-hero" src="' + tour.heroImageUrl + '" alt="">' : '') +
-      '<p class="desc">' + (tour.detailDescription || tour.shortDescription || '') + '</p>' +
+      '<p class="desc">' + dcep(tour.detailDescription || tour.shortDescription || '') + '</p>' +
       highlightsHtml(tour);
     document.getElementById('editTourBtn').addEventListener('click', function () { openEditModal(); });
   }
@@ -206,10 +210,10 @@
         statusLine.textContent = 'Discovery not found.';
         return;
       }
-      tourTitle.textContent = tour.name;
-      pageTitle.textContent = tour.name + ' — Engineering Open House';
+      tourTitle.textContent = dcep(tour.name);
+      pageTitle.textContent = dcep(tour.name) + ' — Engineering Open House';
       document.title = pageTitle.textContent;
-      tourShortDesc.textContent = tour.shortDescription || '';
+      tourShortDesc.textContent = dcep(tour.shortDescription);
       statusLine.textContent = '';
       render();
     }).catch(function () {
