@@ -129,9 +129,16 @@
     return tour.mapQuery || (DEFAULT_HIGHLIGHTS[tour.id] && DEFAULT_HIGHLIGHTS[tour.id].mapQuery) || tourLocation(tour);
   }
 
+  // Cards that must not appear on a given discovery's page, even if the saved
+  // backend data still lists them (e.g. DARE is an Aero course, not part of MAE).
+  var HIDDEN_ACTIVITIES = { mae: /\(DARE\)/ };
+
   function tourActivities(tour) {
-    if (tour.activities && tour.activities.length) return tour.activities;
-    return (DEFAULT_HIGHLIGHTS[tour.id] && DEFAULT_HIGHLIGHTS[tour.id].activities) || [];
+    var list = (tour.activities && tour.activities.length)
+      ? tour.activities
+      : ((DEFAULT_HIGHLIGHTS[tour.id] && DEFAULT_HIGHLIGHTS[tour.id].activities) || []);
+    var hide = HIDDEN_ACTIVITIES[tour.id];
+    return hide ? list.filter(function (a) { return !hide.test(a.title || ''); }) : list;
   }
 
   function mapUrl(query) {
