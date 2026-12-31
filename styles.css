@@ -976,7 +976,6 @@ h1 {
 }
 
 .intake-box { background: #dcf3ee; color: #16181d; border-radius: var(--radius); padding: 16px 18px 18px; }
-.intake-box h2 { margin: 0 0 4px; font-size: 1.05rem; color: #16181d; }
 .intake-sub { margin: 0 0 10px; font-size: 0.8rem; color: #45505e; }
 .intake-table-wrap { overflow-x: auto; }
 .intake-table { width: 100%; border-collapse: collapse; background: #fff; border-radius: 10px; overflow: hidden; font-size: 0.86rem; }
@@ -985,3 +984,11 @@ h1 {
 .intake-table tbody th { text-align: left; font-weight: 600; }
 .intake-table tbody tr:last-child th, .intake-table tbody tr:last-child td { border-bottom: none; }
 .intake-link { display: inline-block; margin-top: 12px; font-weight: 700; font-size: 0.88rem; color: #1b6b52; }
+
+/* Icon-only link on the home page (no card behind it), by request. */
+.icon-link { display: flex; align-items: center; gap: 10px; width: fit-content; max-width: 100%; padding: 4px 21px; color: var(--text); text-decoration: none; }
+.icon-link-icon { flex: none; display: flex; align-items: center; justify-content: center; width: 42px; height: 42px; border-radius: 50%; background: #dcf3ee; color: #16181d; transition: transform .15s ease; }
+.icon-link-icon svg { width: 22px; height: 22px; }
+.icon-link-text { font-weight: 700; font-size: 1.15rem; }
+.icon-link:hover .icon-link-text, .icon-link:focus-visible .icon-link-text { text-decoration: underline; }
+.icon-link:hover .icon-link-icon { transform: scale(1.06); }
